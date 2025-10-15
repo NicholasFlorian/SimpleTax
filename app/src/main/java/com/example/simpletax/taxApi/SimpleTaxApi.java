@@ -8,8 +8,11 @@ import java.util.List;
 
 public interface SimpleTaxApi {
 
+    int INSERT = 0;
+    int UPDATE = 1;
+    int DELETE = 2;
     interface SimpleTaxApiListener {
-        void onTaxFormsUpdated(int position);
+        void onTaxFormsUpdated();
     }
 
     double EFFECTIVE_TAX_RATE = 0.25;

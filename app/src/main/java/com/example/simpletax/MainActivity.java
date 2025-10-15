@@ -18,6 +18,8 @@ import com.example.simpletax.taxApi.MockSimpleTaxApi;
 import com.example.simpletax.taxApi.RestSimpleTaxApi;
 import com.example.simpletax.taxApi.SimpleTaxApi;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 public class MainActivity extends AppCompatActivity implements
@@ -50,7 +52,7 @@ public class MainActivity extends AppCompatActivity implements
                 new DividerItemDecoration(this, DividerItemDecoration.VERTICAL));
 
         simpleTaxApi = new RestSimpleTaxApi(this);
-        taxFormAdapter = new TaxFormAdapter(simpleTaxApi.getTaxForms(), this);
+        taxFormAdapter = new TaxFormAdapter(this);
         taxFormRecyclerView.setAdapter(taxFormAdapter);
 
         addT4Button = findViewById(R.id.addT4Button);
@@ -66,7 +68,7 @@ public class MainActivity extends AppCompatActivity implements
          * after the text views are initialized
          */
         simpleTaxApi.fetchT5();
-        simpleTaxApi.loadInitialIncomeForms();
+       // simpleTaxApi.loadInitialIncomeForms();
     }
 
     public void showAddT4Dialog() {
@@ -94,10 +96,9 @@ public class MainActivity extends AppCompatActivity implements
     }
 
     @Override
-    public void onTaxFormsUpdated(int position) {
+    public void onTaxFormsUpdated() {
 
-        // Update position in the taxForm Adapter
-        taxFormAdapter.notifyItemChanged(position);
+        taxFormAdapter.submitList(new ArrayList<>(simpleTaxApi.getTaxForms()));
 
         // Update numbers in the UI
         grossIncomeText.setText(

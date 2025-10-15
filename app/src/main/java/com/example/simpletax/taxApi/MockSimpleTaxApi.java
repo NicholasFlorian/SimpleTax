@@ -36,12 +36,12 @@ public class MockSimpleTaxApi implements SimpleTaxApi {
     }
 
     /* State Management Functions */
-    private void updateList(int position) {
+    private void updateList() {
         taxFormList.clear();
         taxFormList.addAll(deductibleFormList);
         taxFormList.addAll(getIncomeForms());
         calculate();
-        listener.onTaxFormsUpdated(position);
+        listener.onTaxFormsUpdated();
     }
 
     private void calculate() {
@@ -109,7 +109,7 @@ public class MockSimpleTaxApi implements SimpleTaxApi {
 
     public void addDeductibleForm(DeductibleForm deductibleForm) {
         deductibleFormList.add(deductibleForm);
-        updateList(deductibleFormList.size() - 1);
+        updateList();
     }
 
     public void addIncomeForm(IncomeForm incomeForm) {
@@ -121,7 +121,7 @@ public class MockSimpleTaxApi implements SimpleTaxApi {
             incomeFormMap.put(incomeForm.getId(), incomeForms);
         }
 
-        updateList(taxFormList.size() - 1);
+        updateList();
     }
 
     public void removeIncomeForm(int position) {
@@ -136,13 +136,13 @@ public class MockSimpleTaxApi implements SimpleTaxApi {
                 }
             }
         }
-        updateList(position);
+        updateList();
     }
 
     public void toggleDeductibleForm(int position) {
         DeductibleForm deductibleForm = (DeductibleForm) taxFormList.get(position);
         deductibleForm.flipEnabled();
-        updateList(position);
+        updateList();
     }
 
     public double getGrossIncome() {

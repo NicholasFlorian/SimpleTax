@@ -1,6 +1,7 @@
 package com.example.simpletax.domain;
 
 import java.util.Date;
+import java.util.Objects;
 
 public abstract class TaxForm {
 
@@ -26,4 +27,15 @@ public abstract class TaxForm {
         return createdAt;
     }
 
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        TaxForm taxForm = (TaxForm) o;
+        return Objects.equals(name, taxForm.name) && Objects.equals(id, taxForm.id) && Objects.equals(createdAt, taxForm.createdAt);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, id, createdAt);
+    }
 }

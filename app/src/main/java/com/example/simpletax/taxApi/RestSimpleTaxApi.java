@@ -48,7 +48,7 @@ public class RestSimpleTaxApi implements SimpleTaxApi {
         netIncome = 0;
     }
 
-    private void updateData(int position) {
+    private void updateData() {
 
         // update calculations
         grossIncome = 0;
@@ -98,13 +98,14 @@ public class RestSimpleTaxApi implements SimpleTaxApi {
             deductions+=deductible;
         }
         taxableIncome = grossIncome - deductions;
-        netIncome = taxableIncome * 0.85;
+        netIncome = grossIncome - (taxableIncome * 0.25);
 
         // update list
         taxForms.clear();
         taxForms.addAll(deductibleForms);
         taxForms.addAll(incomeForms);
-        listener.onTaxFormsUpdated(position);
+
+        listener.onTaxFormsUpdated();
     }
 
     @Override
@@ -139,7 +140,7 @@ public class RestSimpleTaxApi implements SimpleTaxApi {
 
                 Log.e("REST_simpleTax", "Success");
                 deductibleForms.clear();
-                listener.onTaxFormsUpdated(0);
+                listener.onTaxFormsUpdated();
                 for(DeductibleForm deductibleForm : response.body()) {
                     addDeductibleForm(deductibleForm);
                 }
@@ -178,7 +179,7 @@ public class RestSimpleTaxApi implements SimpleTaxApi {
 
         deductibleForm.setEnabled(true);
         deductibleForms.add(deductibleForm);
-        updateData(deductibleForms.size() - 1);
+        updateData();
     }
 
     @Override
@@ -192,6 +193,7 @@ public class RestSimpleTaxApi implements SimpleTaxApi {
             incomeForms.add(incomeForm);
             idToIncomeForms.put(id, incomeForms);
         }
+        updateData();
     }
 
     @Override
@@ -217,14 +219,14 @@ public class RestSimpleTaxApi implements SimpleTaxApi {
             throw new TypeCastException("Form not found in Hash");
         }
 
-        updateData(position);
+        updateData();
     }
 
     @Override
     public void toggleDeductibleForm(int position) {
 
         deductibleForms.get(position).flipEnabled();
-        updateData(position);
+        updateData();
     }
 
     @Override
